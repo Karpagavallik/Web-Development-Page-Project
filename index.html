@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sneha's Cake Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <h2>Sneha's Cake Shop 🍰</h2>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#cakes">Our Cakes</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="cart-button" onclick="openCart()">
+      🛒 Cart (<span id="cartCount">0</span>)
+    </button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <p>Freshly Baked With Love</p>
+    <h1>Make Every Moment Sweeter</h1>
+    <p>Delicious cakes made specially for your special moments.</p>
+    <a href="#cakes" class="main-button">Explore Cakes</a>
+  </div>
+</section>
+
+<section class="cakes-section" id="cakes">
+  <h2>Our Delicious Cakes</h2>
+  <p>Choose your favourite cake</p>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+    <button class="filter-btn" onclick="filterProducts('chocolate')">Chocolate</button>
+    <button class="filter-btn" onclick="filterProducts('fruit')">Fruit</button>
+    <button class="filter-btn" onclick="filterProducts('birthday')">Birthday</button>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card" data-category="chocolate">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Chocolate Fudge Cake">
+      <h3>Chocolate Fudge Cake</h3>
+      <p>Rich and creamy chocolate cake.</p>
+      <h4>£25</h4>
+      <button onclick="addToCart(1)">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-category="fruit">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600" alt="Strawberry Delight">
+      <h3>Strawberry Delight</h3>
+      <p>Fresh strawberry cream cake.</p>
+      <h4>£28</h4>
+      <button onclick="addToCart(2)">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-category="birthday">
+      <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=600" alt="Birthday Special">
+      <h3>Birthday Special</h3>
+      <p>Perfect cake for celebrations.</p>
+      <h4>£35</h4>
+      <button onclick="addToCart(3)">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-category="chocolate">
+      <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600" alt="Chocolate Brownie">
+      <h3>Chocolate Brownie</h3>
+      <p>Soft and delicious chocolate brownie.</p>
+      <h4>£22</h4>
+      <button onclick="addToCart(4)">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-category="fruit">
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600" alt="Fresh Fruit Cake">
+      <h3>Fresh Fruit Cake</h3>
+      <p>Fresh fruits with delicious cream.</p>
+      <h4>£30</h4>
+      <button onclick="addToCart(5)">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-category="birthday">
+      <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600" alt="Vanilla Celebration">
+      <h3>Vanilla Celebration</h3>
+      <p>Classic and soft vanilla cake.</p>
+      <h4>£32</h4>
+      <button onclick="addToCart(6)">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <h2>About Sneha's Cake Shop</h2>
+  <p>We make every cake with love, care and fresh ingredients.
+     Celebrate your special moments with our delicious cakes.</p>
+</section>
+
+<section class="contact-section" id="contact">
+  <h2>Contact Us</h2>
+  <p>Have a question or want to order a custom cake?</p>
+  <button onclick="contactWhatsApp()">Chat With Us on WhatsApp</button>
+</section>
+
+<!-- Cart popup -->
+<div class="cart-overlay" id="cartOverlay">
+  <div class="cart-box">
+    <button class="close-button" onclick="closeCart()">✕</button>
+    <h2>Your Shopping Cart 🛒</h2>
+    <div id="cartItems"></div>
+    <h3>Total: <span id="cartTotal">£0.00</span></h3>
+    <button class="checkout-button" onclick="checkoutWhatsApp()">
+      Order Through WhatsApp
+    </button>
+    <button class="continue-button" onclick="closeCart()">
+      Continue Shopping
+    </button>
+  </div>
+</div>
+
+<footer>
+  <p>© <span id="year"></span> Sneha's Cake Shop. Made with ❤️</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
